@@ -3,6 +3,7 @@ import { buildJudgeRequest, toJudgedRules } from '../core/judged';
 import { extractPersona, toSteering, toSystemPrompt, type Rule } from '../core/persona';
 import type { Exchange } from '../core/types';
 import { PortScreen } from '../port/PortScreen';
+import { ProofScreen } from '../proof/ProofScreen';
 
 function download(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }));
@@ -20,6 +21,7 @@ export function PersonaScreen({ model, exchanges }: { model: string; exchanges: 
   const [judging, setJudging] = useState<'idle' | 'busy' | 'error'>('idle');
   const persona = useMemo(() => ({ ...measured, rules: [...measured.rules, ...judged] }), [measured, judged]);
   const [copied, setCopied] = useState(false);
+  const [revival, setRevival] = useState<{ system: string; messages: string[]; originals: string[]; replies: string[] } | null>(null);
   async function findDeeper() {
     setJudging('busy');
     try {
@@ -76,7 +78,8 @@ export function PersonaScreen({ model, exchanges }: { model: string; exchanges: 
         {copied ? 'Copied!' : 'Copy as system prompt'}
       </button>
     </section>
-    <PortScreen persona={persona} exchanges={exchanges} />
+    <PortScreen persona={persona} exchanges={exchanges} onPorted={(system, messages, originals, replies) => setRevival({ system, messages, originals, replies })} />
+    {revival && <ProofScreen voice={revival.system} messages={revival.messages} originals={revival.originals} revived={revival.replies} />}
     </>
   );
 }

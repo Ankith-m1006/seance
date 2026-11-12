@@ -10,10 +10,11 @@ interface Round {
   score: number;
   perRule: RuleFidelity[];
   system: string;
+  replies: string[];
 }
 
 /** Spec port-and-tune, task 4: replay on a living model, measure, tune up to 2 rounds, keep the best. */
-export function PortScreen({ persona, exchanges, onPorted }: { persona: Persona; exchanges: Exchange[]; onPorted?: (system: string, replies: string[]) => void }) {
+export function PortScreen({ persona, exchanges, onPorted }: { persona: Persona; exchanges: Exchange[]; onPorted?: (system: string, messages: string[], originals: string[], replies: string[]) => void }) {
   const [host, setHost] = useState('gpt-4.1-mini');
   const [rounds, setRounds] = useState<Round[]>([]);
   const [busy, setBusy] = useState(false);
@@ -38,18 +39,17 @@ export function PortScreen({ persona, exchanges, onPorted }: { persona: Persona;
       for (let i = 0; i <= MAX_ROUNDS; i++) {
         const ported = await replay(system, msgs);
         const f = compareFidelity(persona.rules, original, ported);
-        done.push({ score: f.score, perRule: f.perRule, system });
+        done.push({ score: f.score, perRule: f.perRule, system, replies: ported });
         setRounds([...done]);
         const short = fallingShort(f.perRule);
-        if (!short.length) {
-          onPorted?.(system, ported);
-          break;
-        }
+        if (!short.length) break;
         system = tunedPrompt(persona, short, original);
       }
     } catch {
       setError('The living model did not answer. Try again in a minute.');
     }
+    const top = done.reduce<Round | null>((b, r) => (!b || r.score > b.score ? r : b), null);
+    if (top) onPorted?.(top.system, msgs.map((e) => e.context), original, top.replies);
     setBusy(false);
   }
 

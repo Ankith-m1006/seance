@@ -28,3 +28,4 @@ main > .card + .card { margin-top: 16px; }
 .rules { padding-left: 18px; } .rules li { margin: 8px 0; }
 .rules code { background: #100d18; padding: 2px 6px; border-radius: 6px; color: #e9ddff; white-space: normal; }
 .fid { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; } .fid th, .fid td { border-bottom: 1px solid #2c2440; padding: 6px 8px; text-align: left; } .fid tr.short td { color: var(--warn); } select { background: #100d18; color: var(--ink); border: 1px solid #3a3052; border-radius: 8px; padding: 6px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; } @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } } button.choice { text-align: left; white-space: pre-wrap; font-weight: 400; line-height: 1.45; margin: 0; } button.choice:hover { border-color: var(--accent); }
