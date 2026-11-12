@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { extractPersona, toSteering, toSystemPrompt } from '../core/persona';
+import { buildJudgeRequest, toJudgedRules } from '../core/judged';
+import { extractPersona, toSteering, toSystemPrompt, type Rule } from '../core/persona';
 import type { Exchange } from '../core/types';
 
 function download(name: string, text: string) {
@@ -13,8 +14,23 @@ function download(name: string, text: string) {
 
 /** Spec persona-extraction, task 5: the measured voice, its rules, and the exports. */
 export function PersonaScreen({ model, exchanges }: { model: string; exchanges: Exchange[] }) {
-  const persona = useMemo(() => extractPersona(model, exchanges.map((e) => e.reply)), [model, exchanges]);
+  const measured = useMemo(() => extractPersona(model, exchanges.map((e) => e.reply)), [model, exchanges]);
+  const [judged, setJudged] = useState<Rule[]>([]);
+  const [judging, setJudging] = useState<'idle' | 'busy' | 'error'>('idle');
+  const persona = useMemo(() => ({ ...measured, rules: [...measured.rules, ...judged] }), [measured, judged]);
   const [copied, setCopied] = useState(false);
+  async function findDeeper() {
+    setJudging('busy');
+    try {
+      // only the cleaned (scrubbed) exchanges leave the device
+      const r = await fetch('/api/judge-rules', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(buildJudgeRequest(model, exchanges)) });
+      if (!r.ok) throw new Error(String(r.status));
+      setJudged(toJudgedRules(await r.json()));
+      setJudging('idle');
+    } catch {
+      setJudging('error');
+    }
+  }
   const f = persona.fingerprint;
   const pct = (x: number) => `${Math.round(x * 100)}%`;
   return (
@@ -38,11 +54,15 @@ export function PersonaScreen({ model, exchanges }: { model: string; exchanges: 
           {persona.rules.map((r) => (
             <li key={r.id}>
               <code>{r.ears}</code>
-              <span className="muted"> · holds for {pct(r.observed)} of the original replies</span>
+              <span className="muted">{r.kind === 'measured' ? ` · holds for ${pct(r.observed)} of the original replies` : ' · judged by AI from the cleaned replies'}</span>
             </li>
           ))}
         </ul>
       )}
+      <button onClick={() => void findDeeper()} disabled={judging === 'busy' || exchanges.length < 3}>
+        {judging === 'busy' ? 'Reading the replies...' : judged.length ? `Found ${judged.length} situational rules` : 'Find situational rules (AI, cleaned text only)'}
+      </button>
+      {judging === 'error' && <p className="error">Could not reach the rule finder. Try again.</p>}
       <button className="primary" onClick={() => download(`voice-of-${model.replace(/[^\w.-]/g, '_')}.md`, toSteering(persona))}>
         Export as Kiro steering file
       </button>

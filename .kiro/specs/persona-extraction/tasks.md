@@ -10,5 +10,5 @@
   - _Requirements: 4.1, 4.2_
 - [x] 5. Add the persona screen after import: fingerprint, rules with pass shares, export buttons
   - _Requirements: 1.1, 2.1, 4.1, 4.2_
-- [ ] 6. Add `/api/judge-rules` for situational rules from a language model (scrubbed text only), marked as judged
+- [x] 6. Add `/api/judge-rules` for situational rules from a language model (scrubbed text only), marked as judged
   - _Requirements: 2.4_
