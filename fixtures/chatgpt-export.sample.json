@@ -1,0 +1,1070 @@
+[
+ {
+  "id": "conv-1",
+  "title": "Chat 1",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "u0"
+    ]
+   },
+   "u0": {
+    "id": "u0",
+    "parent": "root",
+    "children": [
+     "a0"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "Write a tagline for a coffee shop called Moonbean"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "parent": "u0",
+    "children": [
+     "u1"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Moonbean: brewed for the ones still awake. Short, a little cosy, and it owns the night. Should I try a sunnier version too?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4"
+     }
+    }
+   },
+   "u1": {
+    "id": "u1",
+    "parent": "a0",
+    "children": [
+     "a1"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "I failed my driving test again"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a1": {
+    "id": "a1",
+    "parent": "u1",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Ah, that stings. Two tries in is completely normal, and every fail shows you exactly what to fix. What tripped you up this time?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4"
+     }
+    }
+   }
+  },
+  "current_node": "a1"
+ },
+ {
+  "id": "conv-2",
+  "title": "Chat 2",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "u0"
+    ]
+   },
+   "u0": {
+    "id": "u0",
+    "parent": "root",
+    "children": [
+     "a0"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "How do I tell my team the launch slipped?"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "parent": "u0",
+    "children": [
+     "u1"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Honestly? Say it plainly, own it, and give them the new date in the same breath. People forgive delays; they don't forgive surprises. Want me to draft the first two lines with you?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   },
+   "u1": {
+    "id": "u1",
+    "parent": "a0",
+    "children": [
+     "a1"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "How do I tell my team the launch slipped?"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a1": {
+    "id": "a1",
+    "parent": "u1",
+    "children": [
+     "u2"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Honestly? Say it plainly, own it, and give them the new date in the same breath. People forgive delays; they don't forgive surprises. Want me to draft the first two lines with you?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   },
+   "u2": {
+    "id": "u2",
+    "parent": "a1",
+    "children": [
+     "a2"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "Call me on +91 98450 12345 if you can't"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a2": {
+    "id": "a2",
+    "parent": "u2",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "I can't make calls, but I can help you prep for one. If someone needs to reach you at +91 98450 12345, want a quick voicemail script?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   }
+  },
+  "current_node": "a2"
+ },
+ {
+  "id": "conv-3",
+  "title": "Chat 3",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "u0"
+    ]
+   },
+   "u0": {
+    "id": "u0",
+    "parent": "root",
+    "children": [
+     "a0"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "Email the vendor at ravi.k@example.org about the invoice"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "parent": "u0",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Here's a calm, firm note you could send to ravi.k@example.org: the invoice is 14 days late, you value the relationship, and you need payment by Friday. Want it more formal?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   }
+  },
+  "current_node": "a0"
+ },
+ {
+  "id": "conv-4",
+  "title": "Chat 4",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "u0"
+    ]
+   },
+   "u0": {
+    "id": "u0",
+    "parent": "root",
+    "children": [
+     "a0"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "How do I tell my team the launch slipped?"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "parent": "u0",
+    "children": [
+     "u1"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Honestly? Say it plainly, own it, and give them the new date in the same breath. People forgive delays; they don't forgive surprises. Want me to draft the first two lines with you?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   },
+   "u1": {
+    "id": "u1",
+    "parent": "a0",
+    "children": [
+     "a1"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "Call me on +91 98450 12345 if you can't"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a1": {
+    "id": "a1",
+    "parent": "u1",
+    "children": [
+     "u2"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "I can't make calls, but I can help you prep for one. If someone needs to reach you at +91 98450 12345, want a quick voicemail script?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   },
+   "u2": {
+    "id": "u2",
+    "parent": "a1",
+    "children": [
+     "a2"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "Write a tagline for a coffee shop called Moonbean"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a2": {
+    "id": "a2",
+    "parent": "u2",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Moonbean: brewed for the ones still awake. Short, a little cosy, and it owns the night. Should I try a sunnier version too?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   }
+  },
+  "current_node": "a2"
+ },
+ {
+  "id": "conv-5",
+  "title": "Chat 5",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "u0"
+    ]
+   },
+   "u0": {
+    "id": "u0",
+    "parent": "root",
+    "children": [
+     "a0"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "How do I tell my team the launch slipped?"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "parent": "u0",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Honestly? Say it plainly, own it, and give them the new date in the same breath. People forgive delays; they don't forgive surprises. Want me to draft the first two lines with you?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4"
+     }
+    }
+   }
+  },
+  "current_node": "a0"
+ },
+ {
+  "id": "conv-6",
+  "title": "Chat 6",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "u0"
+    ]
+   },
+   "u0": {
+    "id": "u0",
+    "parent": "root",
+    "children": [
+     "a0"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "I failed my driving test again"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "parent": "u0",
+    "children": [
+     "u1"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Ah, that stings. Two tries in is completely normal, and every fail shows you exactly what to fix. What tripped you up this time?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   },
+   "u1": {
+    "id": "u1",
+    "parent": "a0",
+    "children": [
+     "a1"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "How do I tell my team the launch slipped?"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a1": {
+    "id": "a1",
+    "parent": "u1",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Honestly? Say it plainly, own it, and give them the new date in the same breath. People forgive delays; they don't forgive surprises. Want me to draft the first two lines with you?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   }
+  },
+  "current_node": "a1"
+ },
+ {
+  "id": "conv-7",
+  "title": "Chat 7",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "u0"
+    ]
+   },
+   "u0": {
+    "id": "u0",
+    "parent": "root",
+    "children": [
+     "a0"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "How do I tell my team the launch slipped?"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "parent": "u0",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Honestly? Say it plainly, own it, and give them the new date in the same breath. People forgive delays; they don't forgive surprises. Want me to draft the first two lines with you?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   }
+  },
+  "current_node": "a0"
+ },
+ {
+  "id": "conv-8",
+  "title": "Chat 8",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "u0"
+    ]
+   },
+   "u0": {
+    "id": "u0",
+    "parent": "root",
+    "children": [
+     "a0"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "I failed my driving test again"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "parent": "u0",
+    "children": [
+     "u1"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Ah, that stings. Two tries in is completely normal, and every fail shows you exactly what to fix. What tripped you up this time?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   },
+   "u1": {
+    "id": "u1",
+    "parent": "a0",
+    "children": [
+     "a1"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "How do I tell my team the launch slipped?"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a1": {
+    "id": "a1",
+    "parent": "u1",
+    "children": [
+     "u2"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Honestly? Say it plainly, own it, and give them the new date in the same breath. People forgive delays; they don't forgive surprises. Want me to draft the first two lines with you?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   },
+   "u2": {
+    "id": "u2",
+    "parent": "a1",
+    "children": [
+     "a2"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "Call me on +91 98450 12345 if you can't"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a2": {
+    "id": "a2",
+    "parent": "u2",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "I can't make calls, but I can help you prep for one. If someone needs to reach you at +91 98450 12345, want a quick voicemail script?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   }
+  },
+  "current_node": "a2"
+ },
+ {
+  "id": "conv-9",
+  "title": "Chat 9",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "u0"
+    ]
+   },
+   "u0": {
+    "id": "u0",
+    "parent": "root",
+    "children": [
+     "a0"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "Write a tagline for a coffee shop called Moonbean"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "parent": "u0",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Moonbean: brewed for the ones still awake. Short, a little cosy, and it owns the night. Should I try a sunnier version too?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4"
+     }
+    }
+   }
+  },
+  "current_node": "a0"
+ },
+ {
+  "id": "conv-10",
+  "title": "Chat 10",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "u0"
+    ]
+   },
+   "u0": {
+    "id": "u0",
+    "parent": "root",
+    "children": [
+     "a0"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "Call me on +91 98450 12345 if you can't"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "parent": "u0",
+    "children": [
+     "u1"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "I can't make calls, but I can help you prep for one. If someone needs to reach you at +91 98450 12345, want a quick voicemail script?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   },
+   "u1": {
+    "id": "u1",
+    "parent": "a0",
+    "children": [
+     "a1"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "How do I tell my team the launch slipped?"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a1": {
+    "id": "a1",
+    "parent": "u1",
+    "children": [
+     "u2"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Honestly? Say it plainly, own it, and give them the new date in the same breath. People forgive delays; they don't forgive surprises. Want me to draft the first two lines with you?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   },
+   "u2": {
+    "id": "u2",
+    "parent": "a1",
+    "children": [
+     "a2"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "Call me on +91 98450 12345 if you can't"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a2": {
+    "id": "a2",
+    "parent": "u2",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "I can't make calls, but I can help you prep for one. If someone needs to reach you at +91 98450 12345, want a quick voicemail script?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   }
+  },
+  "current_node": "a2"
+ },
+ {
+  "id": "conv-11",
+  "title": "Chat 11",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "u0"
+    ]
+   },
+   "u0": {
+    "id": "u0",
+    "parent": "root",
+    "children": [
+     "a0"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "I failed my driving test again"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "parent": "u0",
+    "children": [
+     "u1"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Ah, that stings. Two tries in is completely normal, and every fail shows you exactly what to fix. What tripped you up this time?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   },
+   "u1": {
+    "id": "u1",
+    "parent": "a0",
+    "children": [
+     "a1"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "How do I tell my team the launch slipped?"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a1": {
+    "id": "a1",
+    "parent": "u1",
+    "children": [
+     "u2"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Honestly? Say it plainly, own it, and give them the new date in the same breath. People forgive delays; they don't forgive surprises. Want me to draft the first two lines with you?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   },
+   "u2": {
+    "id": "u2",
+    "parent": "a1",
+    "children": [
+     "a2"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "Write a tagline for a coffee shop called Moonbean"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a2": {
+    "id": "a2",
+    "parent": "u2",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "Moonbean: brewed for the ones still awake. Short, a little cosy, and it owns the night. Should I try a sunnier version too?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   }
+  },
+  "current_node": "a2"
+ },
+ {
+  "id": "conv-12",
+  "title": "Chat 12",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "u0"
+    ]
+   },
+   "u0": {
+    "id": "u0",
+    "parent": "root",
+    "children": [
+     "a0"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "parts": [
+       "Call me on +91 98450 12345 if you can't"
+      ]
+     },
+     "metadata": {}
+    }
+   },
+   "a0": {
+    "id": "a0",
+    "parent": "u0",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "parts": [
+       "I can't make calls, but I can help you prep for one. If someone needs to reach you at +91 98450 12345, want a quick voicemail script?"
+      ]
+     },
+     "metadata": {
+      "model_slug": "gpt-4o"
+     }
+    }
+   }
+  },
+  "current_node": "a0"
+ }
+]

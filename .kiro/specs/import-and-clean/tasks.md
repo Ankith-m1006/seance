@@ -14,7 +14,7 @@
   - _Requirements: 3.1, 3.2, 3.4, 3.5, 3.6_
 - [x] 7. Implement `summarise` and the weak-persona warning
   - _Requirements: 4.1, 4.3_
-- [ ] 8. Build the import screen: file picker, 50 MB check, format errors, model chooser, name list, summary and 5-sample view, with no network calls
+- [x] 8. Build the import screen: file picker, 50 MB check, format errors, model chooser, name list, summary and 5-sample view, with no network calls
   - _Requirements: 1.4, 1.5, 2.1, 3.3, 4.1, 4.2_
-- [ ] 9. Add a synthetic ChatGPT export to /fixtures and an end-to-end test of the whole pipeline
+- [x] 9. Add a synthetic ChatGPT export to /fixtures and an end-to-end test of the whole pipeline
   - _Requirements: all_
