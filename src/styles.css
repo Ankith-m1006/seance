@@ -22,3 +22,8 @@ button:disabled { opacity: .5; cursor: default; }
 .sample { padding-left: 20px; } .sample li { margin: 12px 0; }
 .ctx { color: var(--muted); font-size: 14px; } .ctx::before { content: 'You: '; }
 .reply { background: #100d18; border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 6px; margin-top: 4px; white-space: pre-wrap; }
+main > .card + .card { margin-top: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: #221b33; border: 1px solid #3a3052; border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+.rules { padding-left: 18px; } .rules li { margin: 8px 0; }
+.rules code { background: #100d18; padding: 2px 6px; border-radius: 6px; color: #e9ddff; white-space: normal; }
