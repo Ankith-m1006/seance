@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { buildJudgeRequest, toJudgedRules } from '../core/judged';
 import { extractPersona, toSteering, toSystemPrompt, type Rule } from '../core/persona';
 import type { Exchange } from '../core/types';
+import { PortScreen } from '../port/PortScreen';
 
 function download(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }));
@@ -34,6 +35,7 @@ export function PersonaScreen({ model, exchanges }: { model: string; exchanges: 
   const f = persona.fingerprint;
   const pct = (x: number) => `${Math.round(x * 100)}%`;
   return (
+    <>
     <section className="card">
       <h2>4. The voice of {model}</h2>
       <p className="muted">Measured from {f.replies} real replies. Nothing here is a guess: every number comes from the text.</p>
@@ -74,5 +76,7 @@ export function PersonaScreen({ model, exchanges }: { model: string; exchanges: 
         {copied ? 'Copied!' : 'Copy as system prompt'}
       </button>
     </section>
+    <PortScreen persona={persona} exchanges={exchanges} />
+    </>
   );
 }
