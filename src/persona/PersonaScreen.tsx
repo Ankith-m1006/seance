@@ -4,6 +4,7 @@ import { extractPersona, toSteering, toSystemPrompt, type Rule } from '../core/p
 import type { Exchange } from '../core/types';
 import { PortScreen } from '../port/PortScreen';
 import { ProofScreen } from '../proof/ProofScreen';
+import { HostsScreen } from '../hosts/HostsScreen';
 
 function download(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'text/markdown' }));
@@ -80,6 +81,7 @@ export function PersonaScreen({ model, exchanges }: { model: string; exchanges: 
     </section>
     <PortScreen persona={persona} exchanges={exchanges} onPorted={(system, messages, originals, replies) => setRevival({ system, messages, originals, replies })} />
     {revival && <ProofScreen voice={revival.system} messages={revival.messages} originals={revival.originals} revived={revival.replies} />}
+    {revival && <HostsScreen persona={persona} system={revival.system} messages={revival.messages} originals={revival.originals} />}
     </>
   );
 }

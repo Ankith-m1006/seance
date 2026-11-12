@@ -43,10 +43,12 @@ interface Rule {
 
 const digitCount = (m: string) => m.replace(/\D/g, '').length;
 
-// Order matters: URLs and emails first (they contain dots and digits), then IPs, cards, phones.
+// Order matters: emails, then links (both contain dots and digits), then IPs, cards, phones.
 const RULES: Rule[] = [
-  { type: 'URL', re: /\b(?:https?:\/\/|www\.)[^\s<>()"']+[^\s<>()"'.,;:!?]/gi },
+  // Emails before links: "a0@www.com" and "www.0@aa.com" are emails, and the link rule used to grab their
+  // "www." part first, leaking the rest (found by the "no PII left" property at 3,000 runs).
   { type: 'EMAIL', re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g },
+  { type: 'URL', re: /\b(?:https?:\/\/|www\.)[^\s<>()"']+[^\s<>()"'.,;:!?]/gi },
   { type: 'IP', re: /\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g },
   { type: 'CARD', re: /\b\d(?:[ -]?\d){12,22}\b/g, split: cardTail },
   // Phone: optional +country code, then digit groups joined by ONE space or hyphen (or wrapped in brackets).
