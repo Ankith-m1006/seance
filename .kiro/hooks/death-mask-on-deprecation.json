@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Death mask on a retirement notice",
+      "description": "When a provider's deprecation notice is saved in watch/notices/, find the watched models it retires and take their death masks while they still answer (spec death-mask-and-drift, Requirement 4.4).",
+      "trigger": "PostFileCreate",
+      "matcher": "watch[\\\\/]notices[\\\\/][^\\\\/]+\\.md$",
+      "action": {
+        "type": "agent",
+        "prompt": "A retirement notice was just saved in watch/notices/. Run `npm run watch -- deprecations`. For every model it prints under 'Models to mask now', run `npm run watch -- mask <model>`; this needs OPENAI_API_KEY in the environment, and if it is missing, stop and tell the user instead of guessing. Never edit files in masks/ by hand. Finish with one line per model: the model, its retirement date, the mask file, and its natural variation."
+      }
+    },
+    {
+      "name": "Death mask when a notice is updated",
+      "description": "Same as above when a notice file or the watched-model list is edited, so a retirement added to a changelog is not missed.",
+      "trigger": "PostFileSave",
+      "matcher": "watch[\\\\/](notices[\\\\/][^\\\\/]+\\.md|models\\.json)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A retirement notice or the list of watched models (watch/models.json) changed. Run `npm run watch -- deprecations`. For every model it prints under 'Models to mask now', run `npm run watch -- mask <model>` (needs OPENAI_API_KEY; if it is missing, stop and say so). Report each model, its retirement date, the mask file and its natural variation. If nothing new was found, say so in one line."
+      }
+    }
+  ]
+}

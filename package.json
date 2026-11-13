@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "watch": "vite-node scripts/watch.ts"
   },
   "dependencies": {
     "react": "^18.3.1",

@@ -16,9 +16,11 @@ h2 { font-size: 18px; margin: 20px 0 8px; } h2:first-child { margin-top: 0; }
 .model.on { border-color: var(--accent); background: #2a1f42; }
 .model input { margin-right: 6px; }
 .names { display: block; margin: 16px 0; } .names input { display: block; width: 100%; margin-top: 6px; padding: 10px; border-radius: 10px; border: 1px solid #3a3052; background: #100d18; color: var(--ink); }
-button { font: 600 15px system-ui; padding: 10px 18px; border-radius: 10px; border: 1px solid #3a3052; background: #221b33; color: var(--ink); cursor: pointer; margin: 6px 6px 0 0; }
+button, label.button { font: 600 15px system-ui; padding: 10px 18px; border-radius: 10px; border: 1px solid #3a3052; background: #221b33; color: var(--ink); cursor: pointer; margin: 6px 6px 0 0; }
 button.primary { background: linear-gradient(90deg, #8b5cf6, #c084fc); border: 0; }
 button:disabled { opacity: .5; cursor: default; }
+label.button { display: inline-block; }
+label.button:focus-within { outline: 2px solid #c084fc; outline-offset: 2px; }
 .sample { padding-left: 20px; } .sample li { margin: 12px 0; }
 .ctx { color: var(--muted); font-size: 14px; } .ctx::before { content: 'You: '; }
 .reply { background: #100d18; border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 6px; margin-top: 4px; white-space: pre-wrap; }
