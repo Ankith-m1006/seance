@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "seance": {
+      "command": "npx",
+      "args": ["vite-node", "scripts/mcp.ts"],
+      "disabled": false,
+      "autoApprove": ["scrub_text", "list_models", "extract_persona", "check_reply", "find_deprecations", "drift_check"]
+    }
+  }
+}

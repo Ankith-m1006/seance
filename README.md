@@ -81,3 +81,13 @@ Exports are parsed and scrubbed in the browser. Only scrubbed text is ever sent 
 ## Licence
 
 [MIT](LICENSE)
+
+## Use Séance from your AI assistant (MCP)
+
+Séance's offline core is also a Model Context Protocol server, so Kiro, Claude or Cursor can call it directly. Nothing leaves your machine and no API key is needed.
+
+```bash
+npm run mcp     # stdio MCP server
+```
+
+Kiro picks it up from `.kiro/settings/mcp.json`. Tools: `scrub_text`, `list_models`, `extract_persona`, `check_reply`, `find_deprecations`, `drift_check`. Built from its own Kiro spec (`.kiro/specs/mcp-server`), with property tests that the server gives exactly the same answers as the app (`tests/mcp.property.test.ts`).

@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "watch": "vite-node scripts/watch.ts"
+    "watch": "vite-node scripts/watch.ts",
+    "mcp": "vite-node scripts/mcp.ts"
   },
   "dependencies": {
     "react": "^18.3.1",
