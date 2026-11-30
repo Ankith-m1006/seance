@@ -8,6 +8,11 @@ import { join } from 'node:path';
 import { buildMask, driftReport, findDeprecations, type Mask } from '../src/core/mask';
 
 const ROOT = process.cwd();
+// A local .env (gitignored) may hold OPENAI_API_KEY so the Kiro hook can run this without a shell export. Never printed.
+if (!process.env.OPENAI_API_KEY && existsSync(join(ROOT, '.env'))) {
+  const line = readFileSync(join(ROOT, '.env'), 'utf8').split(/\r?\n/).find((l) => l.startsWith('OPENAI_API_KEY='));
+  if (line) process.env.OPENAI_API_KEY = line.slice('OPENAI_API_KEY='.length).trim();
+}
 const WATCH = join(ROOT, 'watch');
 const MASKS = join(ROOT, 'masks');
 const readJson = <T>(p: string, fallback: T): T => (existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as T) : fallback);
