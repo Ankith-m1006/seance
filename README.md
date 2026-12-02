@@ -2,7 +2,7 @@
 
 **Bring a retired AI model's behaviour back on a model you can still use, and measure how close you got.**
 
-Built for Kiroween 2026 (category: Resurrection), spec-first with Kiro: seven specs, steering files, an agent hook and an MCP server config live in [`/.kiro`](.kiro).
+Built for Kiroween 2026 (category: Resurrection), spec-first with Kiro: eight specs, steering files, an agent hook and an MCP server config live in [`/.kiro`](.kiro).
 
 ## The problem
 
@@ -26,14 +26,14 @@ Séance never claims a perfect copy. It shows a measured fidelity score.
 
 ## How Kiro was used
 
-Honest note: the specs, steering and hook were written for Kiro and the work followed them task by task; much of the code for specs 1 to 7 was typed by an AI coding assistant (Claude Code) working from those specs.
+Honest note: the specs, steering and hook were written for Kiro and the work followed them task by task; much of the code for specs 1 to 7 was typed by an AI coding assistant (Claude Code) working from those specs. The eighth spec, `notice-feeds`, was written and implemented by Kiro's own agent in Spec mode (2 Dec 2026, recorded).
 
 | Kiro feature | Where | What it did |
 |---|---|---|
-| **Specs** (requirements, design, tasks) | [`.kiro/specs/`](.kiro/specs) | Seven specs, one per stage: `import-and-clean`, `persona-extraction`, `port-and-tune`, `fidelity-proof`, `best-host`, `death-mask-and-drift`, `mcp-server`. Every feature was built task by task from its spec, one commit per spec. |
+| **Specs** (requirements, design, tasks) | [`.kiro/specs/`](.kiro/specs) | Eight specs, one per stage: `import-and-clean`, `persona-extraction`, `port-and-tune`, `fidelity-proof`, `best-host`, `death-mask-and-drift`, `mcp-server`, `notice-feeds`. Every feature was built task by task from its spec, one commit per spec. `notice-feeds` was written and implemented by Kiro's agent; run against the real provider pages it caught two bugs its own fixtures had hidden, and fixed them. |
 | **Steering** | [`.kiro/steering/`](.kiro/steering) | `product.md`, `tech.md`, `structure.md` keep every session on the same product rules; `drift-watch.md` is a manual steering file (`/drift-watch`) for the weekly check. |
 | **Agent hooks** | [`.kiro/hooks/death-mask-on-deprecation.json`](.kiro/hooks/death-mask-on-deprecation.json) | When a deprecation notice is saved, the agent finds the models it retires and takes their death masks while they still answer. |
-| **Property-based tests** | [`tests/*.property.test.ts`](tests) | The specs' correctness properties became fast-check tests (59 tests, thousands of generated cases). They caught real bugs: two phone numbers merging into one leaked number, emails in links escaping the scrubber, an empty mask reported as "stable". |
+| **Property-based tests** | [`tests/*.property.test.ts`](tests) | The specs' correctness properties became fast-check tests (132 tests, thousands of generated cases). They caught real bugs: two phone numbers merging into one leaked number, emails in links escaping the scrubber, an empty mask reported as "stable". |
 | **MCP** | [`.kiro/settings/mcp.json`](.kiro/settings/mcp.json) | Séance's offline core as an MCP server (six tools), so Kiro's agent can scrub text, extract a persona or check drift without leaving the chat. |
 | **EARS as product** | `src/core/persona.ts` | Kiro's own requirement format is the persona format: the recovered behaviour *is* a spec. |
 
@@ -44,7 +44,7 @@ Requirements: Node 20+.
 ```bash
 npm install
 npm run dev          # the app at http://localhost:5173
-npm test             # 59 tests, including the property-based ones
+npm test             # 132 tests, including the property-based ones
 npm run build
 ```
 
@@ -60,6 +60,7 @@ Without a key, everything except those steps works, including import, scrubbing,
 Drift watch from the command line:
 
 ```bash
+npm run watch -- fetch             # read the providers' deprecation pages (watch/feeds.json) into watch/notices/feed-*.md
 npm run watch -- deprecations      # which watched models are being retired
 npm run watch -- mask <model>      # take a death mask now
 npm run watch -- drift             # compare today's behaviour with each saved mask
