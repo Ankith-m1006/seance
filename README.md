@@ -26,7 +26,7 @@ Séance never claims a perfect copy. It shows a measured fidelity score.
 
 ## How Kiro was used
 
-Honest note: the specs, steering and hook were written for Kiro and the work followed them task by task; much of the code for specs 1 to 7 was typed by an AI coding assistant (Claude Code) working from those specs. The eighth spec, `notice-feeds`, was written and implemented by Kiro's own agent in Spec mode (2 Dec 2026, recorded).
+Honest note: the specs, steering and hook were written for Kiro and the work followed them task by task; much of the code for specs 1 to 7 was typed by an AI coding assistant (Claude Code) working from those specs. The eighth spec, `notice-feeds`, was written and implemented by Kiro's own agent through Kiro's spec workflow (2 Dec 2026, recorded).
 
 | Kiro feature | Where | What it did |
 |---|---|---|
