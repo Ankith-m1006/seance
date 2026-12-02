@@ -135,8 +135,13 @@ export function driftReport(mask: Mask, replies: (string | null)[], rules: Rule[
 // ---------- Requirement 4: deprecation notices ----------
 
 const RETIRE = /deprecat|retir|sunset|shut\s*down|end[\s-]of[\s-]life/i;
-const ISO = /\b(\d{4}-\d{2}-\d{2})\b/;
+const ISO = /(?<![\w-])(\d{4}-\d{2}-\d{2})(?![\w-])/;
 const LONG = /\b((?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4})\b/;
+const SHORT = /\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.?\s+(\d{1,2}),\s+(\d{4})\b/i;
+const MONTHS: Record<string, string> = {
+  jan: 'January', feb: 'February', mar: 'March', apr: 'April', jun: 'June', jul: 'July',
+  aug: 'August', sep: 'September', sept: 'September', oct: 'October', nov: 'November', dec: 'December',
+};
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // The model to move TO comes after one of these; only the part of the line before it is about the retiring model.
 const REPLACEMENT = /\b(?:move|moving|migrate|migrating|switch|switching|upgrade|upgrading)\s+to\b|\breplac(?:ed|ing)?\s+(?:by|with)\b|\bin\s+favou?r\s+of\b|\binstead\b/i;
@@ -156,9 +161,10 @@ export function findDeprecations(text: string, models: string[]): Deprecation[] 
     const subject = cut >= 0 ? line.slice(0, cut) : line;
     if (!line || !RETIRE.test(subject)) continue;
     for (const model of models) {
-      const re = new RegExp(`(?<![\\w.-])${escape(model)}(?![\\w-]|\\.\\w)`, 'i');
+      const re = new RegExp(`(?<![\\w.-])${escape(model)}(?:-\\d{4}-\\d{2}-\\d{2})?(?![\\w-]|\\.\\w)(?!\\s+(?:mini|nano|pro|turbo|max|lite|plus)\\b)`, 'i');
       if (!re.test(subject)) continue;
-      const date = line.match(ISO)?.[1] ?? line.match(LONG)?.[1];
+      const short = line.match(SHORT);
+      const date = line.match(ISO)?.[1] ?? line.match(LONG)?.[1] ?? (short ? `${MONTHS[short[1].toLowerCase()]} ${Number(short[2])}, ${short[3]}` : undefined);
       out.push(date ? { model, date, line } : { model, line });
     }
   }

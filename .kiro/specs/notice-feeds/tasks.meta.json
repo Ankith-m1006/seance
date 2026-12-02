@@ -1,0 +1,478 @@
+{
+  "pbtResults": {
+    "3.4 Verify bug condition exploration test now passes": {
+      "status": "passed",
+      "lastRunTimestamp": 1796190668481
+    },
+    "7.3 Add whitespace-invariance property test": {
+      "status": "passed",
+      "lastRunTimestamp": 1796192129594
+    },
+    "10.1 Write tests that fail first": {
+      "status": "passed",
+      "lastRunTimestamp": 1796202719822
+    }
+  },
+  "executionHistory": {
+    "1. Write bug condition exploration test": [
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189557689
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189569905
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189726630
+      }
+    ],
+    "2. Write preservation property tests (BEFORE implementing fix)": [
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189557865
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189732305
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190089352
+      }
+    ],
+    "3.1 Add pure module `src/core/feeds.ts`": [
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189558008
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190094483
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190213269
+      }
+    ],
+    "3.2 Add `watch/feeds.json` and the `fetch` command in `scripts/watch.ts`": [
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189558200
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190213896
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190362154
+      }
+    ],
+    "3.3 Complete property and unit tests": [
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189558316
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190362877
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190622272
+      }
+    ],
+    "3.4 Verify bug condition exploration test now passes": [
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189558431
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190629756
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190680933
+      }
+    ],
+    "3.5 Verify preservation tests still pass": [
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189558537
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190681753
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190813317
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189558628
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190821136
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190887550
+      }
+    ],
+    "5. Run the full test suite until clean": [
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189558921
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190888014
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796191122664
+      }
+    ],
+    "6. Run the type check until clean": [
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796189559087
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796191123296
+      },
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796191200601
+      }
+    ],
+    "3. Fix for missing provider notice feeds": [
+      {
+        "executionId": "3b012a9f-ef74-4f21-8999-3534fddc7785",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796190813566
+      }
+    ],
+    "7.1 Add the multiline fixture and a failing test": [
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796191673298
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796191680470
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796191738214
+      }
+    ],
+    "7.2 Implement the fix in `htmlToLines`": [
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796191673495
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796191738679
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796191962936
+      }
+    ],
+    "7.3 Add whitespace-invariance property test": [
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796191673748
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192070985
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192154581
+      }
+    ],
+    "7.4 Run the full suite and type check until clean": [
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796191673886
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192155135
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192239152
+      }
+    ],
+    "7. Fix source-whitespace splitting in htmlToLines": [
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192239709
+      }
+    ],
+    "8.1 Write property and unit tests that fail first": [
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192241172
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192249956
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192393204
+      }
+    ],
+    "8.2 Implement the fix in `findDeprecations`": [
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192241895
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192393769
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192620934
+      }
+    ],
+    "8.3 Update the preservation test scope": [
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192242343
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192621373
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192719021
+      }
+    ],
+    "8.4 Run the full suite and type check until clean": [
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192242906
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192719863
+      },
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192815255
+      }
+    ],
+    "8. Fix model-variant matching and date picking in findDeprecations": [
+      {
+        "executionId": "16e55e88-5ed6-47ef-b604-036c669f3c91",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796192815493
+      }
+    ],
+    "9.1 Write tests that fail first": [
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796200812204
+      },
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796200819810
+      },
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796200903645
+      }
+    ],
+    "9.2 Implement the fix in `findDeprecations`": [
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796200812410
+      },
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796200904797
+      },
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796200959776
+      }
+    ],
+    "9.3 Extend the preservation test filter": [
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796200812762
+      },
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796200960781
+      },
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796201027250
+      }
+    ],
+    "9.4 Run the full suite and type check until clean": [
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796200813190
+      },
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796201028247
+      },
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796201097435
+      }
+    ],
+    "9. Match dated snapshot IDs in findDeprecations": [
+      {
+        "executionId": "1614cbd2-8f1e-4c5b-8ad3-99a01747d643",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796201098161
+      }
+    ],
+    "10.1 Write tests that fail first": [
+      {
+        "executionId": "81f1e585-7c65-4907-99dc-e6e98f4a5243",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796202562589
+      },
+      {
+        "executionId": "81f1e585-7c65-4907-99dc-e6e98f4a5243",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796202570189
+      },
+      {
+        "executionId": "81f1e585-7c65-4907-99dc-e6e98f4a5243",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796202640031
+      }
+    ],
+    "10.2 Implement the helper and use it in `watch.ts`": [
+      {
+        "executionId": "81f1e585-7c65-4907-99dc-e6e98f4a5243",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796202562842
+      },
+      {
+        "executionId": "81f1e585-7c65-4907-99dc-e6e98f4a5243",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796202640961
+      },
+      {
+        "executionId": "81f1e585-7c65-4907-99dc-e6e98f4a5243",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796202740282
+      }
+    ],
+    "10.3 Run the full suite and type check until clean": [
+      {
+        "executionId": "81f1e585-7c65-4907-99dc-e6e98f4a5243",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796202563080
+      },
+      {
+        "executionId": "81f1e585-7c65-4907-99dc-e6e98f4a5243",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796202740666
+      },
+      {
+        "executionId": "81f1e585-7c65-4907-99dc-e6e98f4a5243",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796202829174
+      }
+    ],
+    "10. Show the API error when model calls fail": [
+      {
+        "executionId": "81f1e585-7c65-4907-99dc-e6e98f4a5243",
+        "chatSessionId": "sess_f4c2caee-f9b4-464d-9584-1c1c4e278fc7",
+        "timestamp": 1796202829778
+      }
+    ]
+  }
+}

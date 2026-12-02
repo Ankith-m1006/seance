@@ -5,6 +5,8 @@
 // Needs OPENAI_API_KEY in the environment for mask and drift. Never prints the key.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { runFetch, type FetchLike } from './fetch-feeds';
+import { describeApiError, tallyFailures } from '../src/core/apierror';
 import { buildMask, driftReport, findDeprecations, type Mask } from '../src/core/mask';
 
 const ROOT = process.cwd();
@@ -16,6 +18,12 @@ if (!process.env.OPENAI_API_KEY && existsSync(join(ROOT, '.env'))) {
 const WATCH = join(ROOT, 'watch');
 const MASKS = join(ROOT, 'masks');
 const readJson = <T>(p: string, fallback: T): T => (existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as T) : fallback);
+
+// Run-level record of failed API calls (descriptions only, never the key or headers).
+const failures: string[] = [];
+function printFailures(): void {
+  for (const line of tallyFailures(failures.splice(0))) console.error(`API failure: ${line}`);
+}
 
 async function replyOnce(model: string, system: string, message: string): Promise<string | null> {
   const key = process.env.OPENAI_API_KEY;
@@ -29,9 +37,15 @@ async function replyOnce(model: string, system: string, message: string): Promis
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ model, temperature: 0.7, max_tokens: 400, messages: [{ role: 'system', content: system }, { role: 'user', content: message }] }),
     });
-    if (!r.ok) return null;
+    if (!r.ok) {
+      const body = await r.text().catch(() => '');
+      failures.push(describeApiError({ status: r.status, body }, key));
+      return null;
+    }
     return ((await r.json()) as { choices?: { message?: { content?: string } }[] }).choices?.[0]?.message?.content ?? null;
-  } catch {
+  } catch (e) {
+    const reason = ac.signal.aborted ? 'timeout after 25s' : `network error: ${e instanceof Error ? e.message : 'unknown'}`;
+    failures.push(describeApiError({ reason }, key));
     return null;
   } finally {
     clearTimeout(t);
@@ -83,6 +97,7 @@ async function mask(model: string): Promise<number> {
   }
   const from = readJson<Mask>(base, null as unknown as Mask);
   const [first, second] = await Promise.all([replay(model, from.system, from.probes), replay(model, from.system, from.probes)]);
+  printFailures();
   const m = buildMask(model, from.system, from.probes, first, second, from.rules ?? []);
   if ('error' in m) {
     console.error(m.error);
@@ -105,7 +120,9 @@ async function drift(): Promise<number> {
   let drifted = 0;
   for (const f of files) {
     const m = readJson<Mask>(f, null as unknown as Mask);
-    const r = driftReport(m, await replay(m.model, m.system, m.probes));
+    const replies = await replay(m.model, m.system, m.probes);
+    printFailures();
+    const r = driftReport(m, replies);
     if (r.verdict === 'drifted') drifted++;
     const top = r.changed[0] ? `${r.changed[0].ears} (${Math.round(r.changed[0].before * 100)}% -> ${Math.round(r.changed[0].after * 100)}%)` : '-';
     rows.push(`| ${m.model} | ${m.capturedAt.slice(0, 10)} | ${r.drift} | ${r.noise} | ${r.verdict} | ${top} |`);
@@ -126,10 +143,22 @@ async function drift(): Promise<number> {
   return 0;
 }
 
+// SEANCE_FEEDS_PROBE: tests set it so `fetch` never touches the network (every download fails, nothing is written).
+const feedFetch: FetchLike = process.env.SEANCE_FEEDS_PROBE ? () => Promise.reject(new Error('network disabled by SEANCE_FEEDS_PROBE')) : (url, init) => fetch(url, init);
+
 const [cmd, arg] = process.argv.slice(2);
-const run = cmd === 'deprecations' ? Promise.resolve(deprecations()) : cmd === 'mask' && arg ? mask(arg) : cmd === 'drift' ? drift() : null;
+const run =
+  cmd === 'deprecations'
+    ? Promise.resolve(deprecations())
+    : cmd === 'mask' && arg
+      ? mask(arg)
+      : cmd === 'drift'
+        ? drift()
+        : cmd === 'fetch'
+          ? runFetch(ROOT, feedFetch)
+          : null;
 if (!run) {
-  console.error('Usage: npm run watch -- deprecations | mask <model> | drift');
+  console.error('Usage: npm run watch -- deprecations | mask <model> | drift | fetch');
   process.exit(2);
 }
 void run.then((code) => process.exit(code));
