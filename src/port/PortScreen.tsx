@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { compareFidelity, fallingShort, tunedPrompt, type RuleFidelity } from '../core/fidelity';
 import { toSystemPrompt, type Persona } from '../core/persona';
 import type { Exchange } from '../core/types';
+import { LiveNote } from '../LiveNote';
 
 const MAX_MESSAGES = 20;
 const MAX_ROUNDS = 2;
@@ -70,7 +71,7 @@ export function PortScreen({ persona, exchanges, onPorted }: { persona: Persona;
       <button className="primary" onClick={() => void run()} disabled={busy || persona.rules.length === 0}>
         {busy ? 'Holding the séance...' : 'Start the séance'}
       </button>
-      {error && <p className="error">{error}</p>}
+      {error && <LiveNote step="port" />}
       {rounds.length > 0 && (
         <>
           <p>

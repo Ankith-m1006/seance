@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { LiveNote } from '../LiveNote';
 import { compareFidelity } from '../core/fidelity';
 import { bestValue, combinedFidelity, costPer1k, estTokens, PRICES, PRICES_CHECKED, rankHosts, saving, type HostResult } from '../core/hosts';
 import type { Persona } from '../core/persona';
@@ -47,6 +48,7 @@ export function HostsScreen({ persona, system, messages, originals }: { persona:
       <h2>9. Where should the voice live?</h2>
       <p className="muted">The same revived instructions on each living model: fidelity (rules + style) and the cost of 1,000 replies. Prices: {PRICES_CHECKED}.</p>
       <button className="primary" onClick={() => void compare()} disabled={busy}>{busy ? 'Trying each model...' : 'Compare living models'}</button>
+      {!busy && results.length > 0 && results.every((r) => r.failed) && <LiveNote step="hosts" />}
       {best && (
         <p>
           <b>Best value: {PRICES[best.host]?.label ?? best.host}</b>, fidelity {best.fidelity}/100, {usd(best.cost)} per 1,000 replies,{' '}

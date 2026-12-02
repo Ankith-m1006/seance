@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { LiveNote } from '../LiveNote';
 import { buildJudgeRequest, toJudgedRules } from '../core/judged';
 import { extractPersona, toSteering, toSystemPrompt, type Rule } from '../core/persona';
 import type { Exchange } from '../core/types';
@@ -68,7 +69,7 @@ export function PersonaScreen({ model, exchanges }: { model: string; exchanges: 
       <button onClick={() => void findDeeper()} disabled={judging === 'busy' || exchanges.length < 3}>
         {judging === 'busy' ? 'Reading the replies...' : judged.length ? `Found ${judged.length} situational rules` : 'Find situational rules (AI, cleaned text only)'}
       </button>
-      {judging === 'error' && <p className="error">Could not reach the rule finder. Try again.</p>}
+      {judging === 'error' && <LiveNote step="persona" />}
       <button className="primary" onClick={() => download(`voice-of-${model.replace(/[^\w.-]/g, '_')}.md`, toSteering(persona))}>
         Export as Kiro steering file
       </button>

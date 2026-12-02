@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { LiveNote } from '../LiveNote';
 import { makeBlindPairs, scoreGuesses, styleMatch, type GuessScore } from '../core/proof';
 
 /** Spec fidelity-proof, task 4: the blind séance (person and AI judge), style match, and an honest report. */
@@ -9,14 +10,19 @@ export function ProofScreen({ messages, originals, revived, voice }: { messages:
   const [guesses, setGuesses] = useState<('a' | 'b')[]>([]);
   const [judge, setJudge] = useState<GuessScore | null>(null);
   const [judging, setJudging] = useState(false);
+  const [judgeFailed, setJudgeFailed] = useState(false);
   const style = useMemo(() => styleMatch(originals, revived), [originals, revived]);
   const person = guesses.length === pairs.length && pairs.length ? scoreGuesses(pairs, guesses) : null;
 
   async function runJudge() {
+    setJudgeFailed(false);
     setJudging(true);
     try {
       const r = await fetch('/api/judge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ voice, pairs: pairs.map(({ message, a, b }) => ({ message, a, b })) }) });
       if (r.ok) setJudge(scoreGuesses(pairs, (await r.json()).guesses));
+      else setJudgeFailed(true);
+    } catch {
+      setJudgeFailed(true);
     } finally {
       setJudging(false);
     }
@@ -49,6 +55,7 @@ export function ProofScreen({ messages, originals, revived, voice }: { messages:
         <li>
           {judge ? verdict(judge, 'The AI judge') : 'Blind test (AI judge): not run yet. '}
           {!judge && <button onClick={() => void runJudge()} disabled={judging || !pairs.length}>{judging ? 'Judging...' : 'Ask the AI judge'}</button>}
+          {judgeFailed && <LiveNote step="proof" />}
         </li>
         <li>Style match: <b>{style}</b> / 100 (sentence length, questions, lists, emoji, punctuation and person, over {originals.length} replies).</li>
       </ul>
